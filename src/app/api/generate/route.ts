@@ -9,7 +9,7 @@ import {
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 function normalizeHashtags(rawTags: string[]): string[] {
   const seen = new Set<string>();

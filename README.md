@@ -60,7 +60,7 @@ Browser (Next.js App Router + React 19 + TypeScript)
   │
   ├── GET  /api/status     ──▶ Reports whether GEMINI_API_KEY is configured (never exposes key)
   └── POST /api/generate   ──▶ Zod input validation
-                                 └─▶ @google/genai (gemini-2.5-flash, JSON responseSchema)
+                                 └─▶ @google/genai (gemini-3.5-flash-lite, JSON responseSchema)
                                        └─▶ Hashtag normalization + Zod output validation
                                              └─▶ Structured JSON / typed HTTP error codes
 ```
@@ -83,7 +83,7 @@ Browser (Next.js App Router + React 19 + TypeScript)
 - **Framework**: Next.js 15 (App Router)
 - **Language**: TypeScript 5
 - **UI & Styling**: React 19, Tailwind CSS v4
-- **AI**: Google Gemini API (`@google/genai`, default `gemini-2.5-flash`)
+- **AI**: Google Gemini API (`@google/genai`, default `gemini-3.5-flash-lite`)
 - **Validation**: Zod
 - **Motion & Icons**: Framer Motion, Lucide React
 - **Persistence**: Browser `localStorage`
@@ -111,7 +111,7 @@ Browser (Next.js App Router + React 19 + TypeScript)
    Open `.env.local` and set your Gemini API key (free from [Google AI Studio](https://aistudio.google.com/apikey)):
    ```env
    GEMINI_API_KEY=your_actual_gemini_api_key
-   GEMINI_MODEL=gemini-2.5-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
    ```
 
 4. **Run the development server**

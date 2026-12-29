@@ -50,7 +50,7 @@ export default function HomePage() {
   const [activeExampleId, setActiveExampleId] = useState<string | null>(null);
 
   const [apiConfigured, setApiConfigured] = useState<boolean | null>(null);
-  const [apiModel, setApiModel] = useState("gemini-2.5-flash");
+  const [apiModel, setApiModel] = useState("gemini-3.5-flash-lite");
   const [useSampleMode, setUseSampleMode] = useState(false);
 
   const [isLoading, setIsLoading] = useState(false);
