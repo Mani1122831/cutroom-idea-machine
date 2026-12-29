@@ -8,9 +8,14 @@ Built for **The MoonDevs** technical hiring assessment with a deep charcoal stud
 
 ## Key Features
 
+### Studio Dashboard (Runway × Krea × Linear)
+- **Collapsible Left Rail**: Switch between **Studio Canvas**, **Reel Gallery**, and **History**, jump directly into Starter Reels, export results, and monitor live Gemini status.
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Keyboard-navigable launcher for generating, switching formats/views, toggling Sample Mode, loading starter reels, copying, and downloading.
+- **Dedicated Reel Gallery**: Full-width cinematic reference gallery with one-click **Open in Studio**.
+
 ### Creative Workspace
 - **Format selector**: Switch seamlessly between **Song** and **Short Film** (dynamically updates genres).
-- **Concept input**: Validated textarea with live character count (`5–800` chars).
+- **Concept input**: Validated textarea with live character count (`5–800` chars) and `⌘↵` / `Ctrl+Enter` generate shortcut.
 - **Genre, Tone & Language controls**:
   - Genres tailored per format (e.g. Synthwave, Indie Folk, Sci-Fi, Neo-Noir, Thriller)
   - Tones: `Cinematic`, `Emotional`, `Professional`, `Bold`, `Minimal`
