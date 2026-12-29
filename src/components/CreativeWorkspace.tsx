@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import {
-  ChevronDown,
   Film,
   FlaskConical,
   Loader2,
@@ -139,6 +138,12 @@ export function CreativeWorkspace({
           maxLength={800}
           value={topic}
           onChange={(e) => onTopicChange(e.target.value)}
+          onKeyDown={(e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !isLoading) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
           placeholder={
             format === "song"
               ? "Describe the mood, instruments, story, or late-night setting behind your track..."
@@ -165,24 +170,18 @@ export function CreativeWorkspace({
         >
           Genre
         </label>
-        <div className="relative">
-          <select
-            id="genre-select"
-            value={genre}
-            onChange={(e) => onGenreChange(e.target.value)}
-            className="studio-select focus-studio w-full appearance-none rounded-xl border border-white/[0.1] bg-charcoal-950/80 px-4 py-2.5 pr-10 text-sm text-ink-primary transition-colors hover:border-white/[0.18]"
-          >
-            {genres.map((item) => (
-              <option key={item} value={item} className="bg-charcoal-900 text-ink-primary">
-                {item}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
-            aria-hidden="true"
-          />
-        </div>
+        <select
+          id="genre-select"
+          value={genre}
+          onChange={(e) => onGenreChange(e.target.value)}
+          className="focus-studio w-full cursor-pointer rounded-xl border border-white/[0.1] bg-charcoal-950/80 px-4 py-2.5 text-sm text-ink-primary transition-colors hover:border-white/[0.18]"
+        >
+          {genres.map((item) => (
+            <option key={item} value={item} className="bg-charcoal-900 text-ink-primary">
+              {item}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Tone pills */}
@@ -303,6 +302,9 @@ export function CreativeWorkspace({
             <span>
               {useSampleMode ? "Generate Sample Preview" : "Generate Content"}
             </span>
+            <kbd className="ml-1 hidden rounded border border-white/25 bg-black/20 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/90 sm:inline">
+              ⌘↵
+            </kbd>
           </>
         )}
       </button>
