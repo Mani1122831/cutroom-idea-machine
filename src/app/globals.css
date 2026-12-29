@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-charcoal-950: #09090b;
+  --color-charcoal-900: #0f0f12;
+  --color-charcoal-850: #141418;
+  --color-charcoal-800: #1a1a1f;
+  --color-charcoal-700: #25252b;
+  --color-studio-orange: #ff5e1a;
+  --color-studio-orange-hover: #ff7538;
+  --color-ink-primary: #f5f3ef;
+  --color-ink-secondary: #a19e98;
+  --color-ink-muted: #6f6d68;
+
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #09090b;
+  --bg-elevated: #121216;
+  --bg-glass: rgba(18, 18, 22, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent: #ff5e1a;
+  --accent-soft: rgba(255, 94, 26, 0.14);
+  --accent-glow: rgba(255, 94, 26, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-base);
+}
+
+body {
+  background-color: var(--bg-base);
+  color: #f5f3ef;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Subtle studio film grain overlay */
+.studio-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.025;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Glass surface for studio panels */
+.studio-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0c0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b32;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d47;
+}
+
+/* Orange focus ring */
+.focus-studio:focus-visible {
+  outline: 2px solid #ff5e1a;
+  outline-offset: 2px;
+}
+
+select.studio-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+
+select.studio-select::-ms-expand {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
