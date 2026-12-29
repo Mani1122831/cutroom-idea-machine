@@ -134,7 +134,7 @@ export function CreativeWorkspace({
         </div>
         <textarea
           id="concept-topic"
-          rows={4}
+          rows={5}
           maxLength={800}
           value={topic}
           onChange={(e) => onTopicChange(e.target.value)}

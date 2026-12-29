@@ -55,6 +55,7 @@ export interface ApiErrorResponse {
     | "API_KEY_MISSING"
     | "INVALID_API_KEY"
     | "RATE_LIMITED"
+    | "SERVICE_UNAVAILABLE"
     | "NETWORK_ERROR"
     | "INVALID_AI_OUTPUT"
     | "INTERNAL_ERROR";

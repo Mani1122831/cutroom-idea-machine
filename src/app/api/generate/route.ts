@@ -96,35 +96,51 @@ export async function POST(req: NextRequest) {
   try {
     const ai = new GoogleGenAI({ apiKey });
 
-    const response = await ai.models.generateContent({
-      model,
-      contents: userPrompt,
-      config: {
-        systemInstruction,
-        temperature: 0.85,
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.OBJECT,
-          required: ["titles", "description", "hashtags"],
-          properties: {
-            titles: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-              description: "Exactly 5 distinct YouTube-friendly titles.",
-            },
-            description: {
-              type: Type.STRING,
-              description: "A compelling, well-structured YouTube description.",
-            },
-            hashtags: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-              description: "10 to 15 unique hashtags starting with #.",
+    const callGemini = async () =>
+      ai.models.generateContent({
+        model,
+        contents: userPrompt,
+        config: {
+          systemInstruction,
+          temperature: 0.85,
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: Type.OBJECT,
+            required: ["titles", "description", "hashtags"],
+            properties: {
+              titles: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: "Exactly 5 distinct YouTube-friendly titles.",
+              },
+              description: {
+                type: Type.STRING,
+                description: "A compelling, well-structured YouTube description.",
+              },
+              hashtags: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+                description: "10 to 15 unique hashtags starting with #.",
+              },
             },
           },
         },
-      },
-    });
+      });
+
+    let response;
+    try {
+      response = await callGemini();
+    } catch (firstErr: unknown) {
+      const msg = firstErr instanceof Error ? firstErr.message.toLowerCase() : String(firstErr).toLowerCase();
+      const isTransient =
+        msg.includes("503") ||
+        msg.includes("unavailable") ||
+        msg.includes("high demand") ||
+        msg.includes("overloaded");
+      if (!isTransient) throw firstErr;
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      response = await callGemini();
+    }
 
     const rawText = response.text?.trim();
     if (!rawText) {
@@ -188,6 +204,20 @@ export async function POST(req: NextRequest) {
         error:
           "The configured Gemini API key appears to be invalid. Please verify GEMINI_API_KEY in your environment.",
         code: "INVALID_API_KEY",
+        sampleAvailable: true,
+      });
+    }
+
+    if (
+      lower.includes("503") ||
+      lower.includes("unavailable") ||
+      lower.includes("high demand") ||
+      lower.includes("overloaded")
+    ) {
+      return errorResponse(503, {
+        error:
+          "Gemini is temporarily experiencing high demand. We retried automatically—please try again in a few seconds, or preview in Sample Mode.",
+        code: "SERVICE_UNAVAILABLE",
         sampleAvailable: true,
       });
     }
